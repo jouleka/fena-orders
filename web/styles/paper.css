@@ -1,0 +1,252 @@
+/* The receipt: one paper surface shared by the order draft and a placed order. */
+
+.paper-wrap { filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.18)) drop-shadow(0 18px 22px rgb(0 0 0 / 0.22)); }
+.paper {
+  position: relative;
+  padding: 22px 22px 36px;
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(var(--surface), var(--bg));
+  color: var(--text);
+  /* A torn zigzag along the bottom edge. */
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+
+  > header { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+  > header small { display: block; margin-bottom: 2px; font: 750 14px/1 var(--font-display); color: var(--faint); }
+  > header .figure { font-size: 13px; font-weight: 600; color: var(--muted); }
+  h2 { font-size: 25px; font-weight: 700; letter-spacing: -0.035em; }
+  .count { min-width: 32px; height: 32px; padding: 0 9px; font-size: 13.5px; }
+  .count[data-empty] { border: 1.5px dashed var(--line-strong); background: none; color: var(--faint); }
+  > header + .eyebrow {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1.5px dashed var(--line-strong);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  > header + .eyebrow span:last-child { overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* ---------- Lines ---------- */
+
+.lines li { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px dashed var(--line-strong); }
+.thumb {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--photo);
+}
+.line-main {
+  flex: 1;
+  min-width: 0;
+
+  > div:first-child { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  strong { font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+  .figure { font-size: 14px; font-weight: 600; white-space: nowrap; }
+  > small { display: block; font: 500 12px/1.5 var(--font-mono); color: var(--muted); }
+  > p { margin-top: 7px; font-size: 12.5px; font-weight: 500; color: var(--bad-fg); }
+}
+.line-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+
+  small { font: 500 11px/1 var(--font-mono); color: var(--faint); white-space: nowrap; }
+  > .icon-button { --size: 30px; margin-left: auto; color: var(--faint); }
+  > .icon-button:not(:disabled):hover { background: var(--bad-bg); color: var(--bad-fg); rotate: 90deg; }
+}
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+
+  &:focus-within { border-color: var(--text); }
+  &:has([aria-invalid='true']) { border-color: var(--bad-fg); background: var(--bad-bg); color: var(--bad-fg); }
+  .icon-button { --size: 32px; color: inherit; }
+  :focus-visible { outline-offset: 0; }
+  input {
+    width: 38px;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    font: 600 14px/1 var(--font-mono);
+    text-align: center;
+    appearance: textfield;
+  }
+  input::-webkit-inner-spin-button { -webkit-appearance: none; }
+}
+
+.draft-empty {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 26px 8px 22px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+
+  strong { font: 650 16px/1.3 var(--font-display); color: var(--text); }
+  i {
+    justify-self: start;
+    width: 100%;
+    height: 12px;
+    margin-bottom: 6px;
+    border-radius: 4px;
+    background: repeating-linear-gradient(90deg, var(--surface-2) 0 14px, transparent 14px 20px);
+  }
+  i:nth-child(2) { width: 72%; opacity: 0.65; }
+  i:nth-child(3) { width: 44%; margin-bottom: 18px; opacity: 0.4; }
+}
+
+/* ---------- Coupons ---------- */
+
+.coupons {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+
+  /* A legend sits outside the grid, so the gap does not reach it. */
+  legend { margin-bottom: 8px; }
+}
+.ticket {
+  --press: 0.98;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 12px 7px 7px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 14px;
+  text-align: left;
+
+  &:not(:disabled):hover { border-color: var(--text); translate: 0 -1px; rotate: -0.4deg; }
+  &[aria-pressed='true'] {
+    border-style: solid;
+    border-color: var(--text);
+    background: color-mix(in srgb, var(--volt) 55%, transparent);
+  }
+  &:disabled { opacity: 0.55; }
+  b {
+    width: 54px;
+    border-radius: 9px;
+    background: var(--primary-bg);
+    color: var(--primary-fg);
+    font: 650 17px/42px var(--font-mono);
+    letter-spacing: -0.04em;
+    text-align: center;
+  }
+  b small { font-size: 11px; }
+  > span { flex: 1; display: grid; min-width: 0; font: 600 13.5px/1.35 var(--font-mono); }
+  > span small { font: 12px/1.35 var(--font-body); color: var(--muted); }
+  i { display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid var(--line-strong); border-radius: 50%; }
+  &[aria-pressed='true'] i { border-color: var(--primary-bg); background: var(--primary-bg); color: var(--primary-fg); }
+}
+
+/* ---------- Totals and checkout ---------- */
+
+.draft-checkout {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+
+  .button { --press: 0.985; height: 54px; border-radius: 16px; font-size: 16px; }
+  .button:not(:disabled):hover svg:last-child { translate: 4px; }
+  > .eyebrow { text-align: center; }
+}
+.totals {
+  display: grid;
+  gap: 5px;
+  font-size: 13.5px;
+  transition: opacity 0.2s;
+
+  &[data-stale] { opacity: 0.45; }
+  div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  dt { display: flex; align-items: center; gap: 5px; color: var(--muted); }
+  .discount :is(dt, dd) { color: var(--good-fg); font-weight: 600; }
+  .grand { margin-top: 8px; padding-top: 12px; border-top: 2px solid var(--text); }
+  .grand dt { font: 700 17px/1 var(--font-display); letter-spacing: -0.02em; color: var(--text); }
+  .grand dd { font-size: 25px; font-weight: 650; letter-spacing: -0.045em; line-height: 1; }
+  .grand small { font-size: 11px; font-weight: 500; letter-spacing: 0.04em; color: var(--muted); }
+}
+
+/* ---------- Placed order ---------- */
+
+.receipt {
+  width: 100%;
+  max-width: 600px;
+  padding: 0 10px;
+  justify-self: center;
+
+  /* The slot the receipt prints out of. */
+  &::before {
+    content: '';
+    position: relative;
+    z-index: 2;
+    display: block;
+    height: 16px;
+    margin: 0 -10px;
+    border: 1px solid var(--line-strong);
+    border-radius: 9px;
+    background: linear-gradient(var(--surface-2), var(--surface));
+    box-shadow: inset 0 -5px 6px -3px rgb(0 0 0 / 0.45);
+  }
+  .paper-wrap { margin-top: -8px; animation: print 0.9s var(--ease-out) 0.1s backwards; }
+  .paper { padding: 32px 26px 40px; border-radius: 0; }
+  .lines li { gap: 14px; padding: 16px 0; }
+  .lines strong { font-size: 15.5px; }
+  .lines + .totals { margin-top: 16px; }
+}
+.receipt-end {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin-top: 28px;
+
+  svg { width: min(280px, 78%); height: 44px; fill: var(--text); }
+  .eyebrow { overflow-wrap: anywhere; font-size: 9.5px; letter-spacing: 0.12em; text-align: center; }
+}
+.stamp {
+  position: absolute;
+  top: -2px;
+  right: -6px;
+  padding: 3px 14px 4px;
+  border: 3.5px solid;
+  border-radius: 10px;
+  color: var(--tone-fg);
+  font: 800 30px/1.1 var(--font-display);
+  letter-spacing: 0.06em;
+  opacity: 0.86;
+  mix-blend-mode: multiply;
+  rotate: -11deg;
+  animation: stamp 0.42s cubic-bezier(0.2, 1.3, 0.4, 1) 0.75s backwards;
+}
+
+@keyframes print {
+  from { clip-path: inset(0 -40px 100% -40px); translate: 0 -28px; }
+  to { clip-path: inset(0 -40px -60px -40px); }
+}
+@keyframes stamp {
+  from { opacity: 0; scale: 2.4; }
+  60% { opacity: 0.95; scale: 0.94; }
+}
+
+@media (max-width: 640px) {
+  .receipt { padding: 0 6px; }
+}
+@media (max-width: 420px) {
+  .paper { padding-inline: 16px; }
+  .receipt .paper { padding-inline: 18px; }
+  .line-controls small { display: none; }
+  .stamp { font-size: 24px; }
+}

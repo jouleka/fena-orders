@@ -1,0 +1,54 @@
+name: fena-orders
+x-app: &app
+  image: fena-orders-local
+  pull_policy: never
+  environment: &environment
+    DATABASE_URL: postgresql://fena:fena@db:5432/fena
+  init: true
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: fena
+      POSTGRES_USER: fena
+      POSTGRES_PASSWORD: fena
+    ports:
+      - "127.0.0.1:${DB_PORT:-55432}:5432"
+    volumes:
+      - orders-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fena -d fena"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  setup:
+    <<: *app
+    build: .
+    command: ["node", "dist/server/db-init.js"]
+    depends_on:
+      db:
+        condition: service_healthy
+  app:
+    <<: *app
+    environment:
+      <<: *environment
+      HOST: 0.0.0.0
+      PORT: "4310"
+      NODE_ENV: production
+    ports:
+      - "127.0.0.1:${APP_PORT:-4310}:4310"
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+  worker:
+    <<: *app
+    command: ["node", "dist/server/worker-main.js"]
+    environment:
+      <<: *environment
+      EMAIL_FAIL_FIRST_ATTEMPTS: ${EMAIL_FAIL_FIRST_ATTEMPTS:-0}
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+volumes:
+  orders-data:

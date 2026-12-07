@@ -1,0 +1,84 @@
+/* Design tokens. `.paper` repeats the light values, so a receipt stays paper-coloured in the dark theme. */
+:root {
+  --font-display: 'Bricolage Grotesque Variable', 'Geist Variable', system-ui, sans-serif;
+  --font-body: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --radius-m: 12px;
+  --radius-l: 18px;
+  --radius-pill: 999px;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+  --topbar: 64px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --volt: #d7ff3e;
+  --volt-ink: #171c00;
+  --photo: #b9aa9b;
+}
+
+:root,
+.paper {
+  color-scheme: light;
+  --bg: #efeae0;
+  --surface: #faf7f0;
+  --surface-2: #e5dfd2;
+  --line: #d8d0c0;
+  --line-strong: #b5ac99;
+  --text: #1b1915;
+  --muted: #5d584d;
+  --faint: #736d5f;
+  --primary-bg: #1b1915;
+  --primary-fg: var(--volt);
+  --spark: #e2470f;
+  --focus: #1b1915;
+  --good-fg: #1c6b43;
+  --good-bg: #d6eedd;
+  --wait-fg: #855600;
+  --wait-bg: #f6e6bd;
+  --bad-fg: #a3271b;
+  --bad-bg: #f8dbd5;
+  --off-fg: #5d584d;
+  --off-bg: #e2dccf;
+  --back-fg: #4a39a6;
+  --back-bg: #e3def7;
+  --danger: #b93221;
+  --shadow: 0 1px 2px rgb(40 30 10 / 0.06), 0 12px 28px -12px rgb(40 30 10 / 0.22);
+  --glow: rgb(226 71 15 / 0.07);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0f0e0c;
+  --surface: #191815;
+  --surface-2: #24221e;
+  --line: #2d2b26;
+  --line-strong: #4a463d;
+  --text: #f4f0e6;
+  --muted: #aaa496;
+  --faint: #8c8678;
+  --primary-bg: var(--volt);
+  --primary-fg: var(--volt-ink);
+  --spark: var(--volt);
+  --focus: var(--volt);
+  --good-fg: #7be3ab;
+  --good-bg: #14301f;
+  --wait-fg: #f5c860;
+  --wait-bg: #33270a;
+  --bad-fg: #ff9483;
+  --bad-bg: #3a1712;
+  --off-fg: #aaa496;
+  --off-bg: #272520;
+  --back-fg: #b9a8ff;
+  --back-bg: #231d45;
+  --danger: #e2513d;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 32px -14px rgb(0 0 0 / 0.7);
+  --glow: rgb(215 255 62 / 0.06);
+}
+
+.paper { --bg: #f7f2e7; --surface: #fffdf6; --surface-2: #ece5d6; }
+
+/* One attribute colours a status wherever it appears: pills, order marks, callouts, the timeline. */
+[data-tone='good'] { --tone-fg: var(--good-fg); --tone-bg: var(--good-bg); }
+[data-tone='wait'] { --tone-fg: var(--wait-fg); --tone-bg: var(--wait-bg); }
+[data-tone='bad'] { --tone-fg: var(--bad-fg); --tone-bg: var(--bad-bg); }
+[data-tone='off'] { --tone-fg: var(--off-fg); --tone-bg: var(--off-bg); }
+[data-tone='back'] { --tone-fg: var(--back-fg); --tone-bg: var(--back-bg); }
